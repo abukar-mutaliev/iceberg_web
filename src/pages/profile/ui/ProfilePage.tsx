@@ -189,6 +189,7 @@ function humanizeFieldName(field: string): string {
     phoneVerifiedAt: 'Телефон подтвержден',
     lastSeenAt: 'Последняя активность',
     lastLoginAt: 'Последний вход',
+    profileCompletedAt: 'Профиль заполнен',
     passwordSet: 'Пароль установлен',
     twoFactorEnabled: 'Двухфакторная аутентификация',
     twoFactorSecret: 'Секрет 2FA',
