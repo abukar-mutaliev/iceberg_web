@@ -17,6 +17,7 @@ jobs:
           script_stop: true
           script: |
             cd ~/iceberg_web
-            git pull --ff-only
+            git reset --hard HEAD
+            git pull --ff-only --no-rebase
             npm install --no-audit --no-fund
             npm run deploy:vps
