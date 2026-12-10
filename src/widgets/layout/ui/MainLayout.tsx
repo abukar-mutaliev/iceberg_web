@@ -141,6 +141,7 @@ export function MainLayout() {
   return (
     <Layout style={{ minHeight: '100vh' }}>
       <Sider
+        theme="light"
         trigger={null}
         collapsible
         collapsed={effectiveCollapsed}
@@ -154,6 +155,7 @@ export function MainLayout() {
           bottom: 0,
           zIndex: 100,
           overflow: 'auto',
+          background: '#d4ecff',
         }}
       >
         <div
@@ -186,14 +188,18 @@ export function MainLayout() {
                 itemMarginInline: isMobile ? 6 : 4,
                 itemMarginBlock: isMobile ? 6 : 4,
                 iconMarginInlineEnd: isMobile ? 0 : 10,
-                itemSelectedBg: '#2b3f68',
-                itemHoverBg: '#1f2f4a',
+                itemBg: '#d4ecff',
+                itemColor: '#164e7a',
+                itemHoverColor: '#0b3a66',
+                itemSelectedColor: '#0b3a66',
+                itemSelectedBg: '#8ec8f5',
+                itemHoverBg: '#b9def8',
               },
             },
           }}
         >
           <Menu
-            theme="dark"
+            theme="light"
             mode="inline"
             selectedKeys={[selectedKey]}
             items={menuItems}
