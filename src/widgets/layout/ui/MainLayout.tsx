@@ -17,6 +17,7 @@ import {
   InboxOutlined,
   ShoppingOutlined,
   RobotOutlined,
+  ApiOutlined,
 } from '@ant-design/icons';
 import { logout } from '@/features/auth';
 import { useQuery, useQueries } from '@tanstack/react-query';
@@ -96,15 +97,22 @@ export function MainLayout() {
         { key: '/users', label: 'Пользователи', icon: <TeamOutlined /> },
         { key: '/ai-monitoring', label: 'Мониторинг ИИ', icon: <RobotOutlined /> },
         ...(isSuperAdmin
-          ? [{
-              key: '/staff-applications',
-              label: 'Заявки',
-              icon: (
-                <Badge count={pendingApplications} size="small" offset={[4, 0]}>
-                  <AuditOutlined style={{ color: 'inherit' }} />
-                </Badge>
-              ),
-            }]
+          ? [
+              {
+                key: '/integrations/whatsapp',
+                label: 'Интеграции',
+                icon: <ApiOutlined />,
+              },
+              {
+                key: '/staff-applications',
+                label: 'Заявки',
+                icon: (
+                  <Badge count={pendingApplications} size="small" offset={[4, 0]}>
+                    <AuditOutlined style={{ color: 'inherit' }} />
+                  </Badge>
+                ),
+              },
+            ]
           : []),
       ]
     : isEmployee
@@ -134,9 +142,11 @@ export function MainLayout() {
   const segments = location.pathname.split('/').filter(Boolean);
   const selectedKey = location.pathname === '/'
     ? '/'
-    : (isEmployee && segments[0] === 'accounting' && (segments[1] === 'supplies' || segments[1] === 'inventory'))
-      ? `/accounting/${segments[1]}`
-      : `/${segments[0] ?? ''}`;
+    : location.pathname.startsWith('/integrations/')
+      ? '/integrations/whatsapp'
+      : (isEmployee && segments[0] === 'accounting' && (segments[1] === 'supplies' || segments[1] === 'inventory'))
+        ? `/accounting/${segments[1]}`
+        : `/${segments[0] ?? ''}`;
 
   return (
     <Layout style={{ minHeight: '100vh' }}>

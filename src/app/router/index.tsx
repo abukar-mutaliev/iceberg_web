@@ -12,6 +12,7 @@ import { WarehousesListPage, WarehouseDetailPage } from '@/pages/warehouses';
 import { ClientAccessPage } from '@/pages/client-access';
 import { UserCreatePage, UserDetailPage, UserListPage } from '@/pages/users';
 import { StaffApplicationsPage } from '@/pages/staff-applications';
+import { WhatsAppIntegrationPage } from '@/pages/whatsapp-integration';
 import { OrdersListPage, OrderDetailPage } from '@/pages/orders';
 import { MainLayout } from '@/widgets/layout';
 import {
@@ -106,6 +107,14 @@ export function AppRouter() {
           element={(
             <RoleGate roles={['ADMIN']} superAdmin fallback={<Navigate to="/users" replace />}>
               <StaffApplicationsPage />
+            </RoleGate>
+          )}
+        />
+        <Route
+          path="integrations/whatsapp"
+          element={(
+            <RoleGate roles={['ADMIN']} superAdmin fallback={<Navigate to="/" replace />}>
+              <WhatsAppIntegrationPage />
             </RoleGate>
           )}
         />
