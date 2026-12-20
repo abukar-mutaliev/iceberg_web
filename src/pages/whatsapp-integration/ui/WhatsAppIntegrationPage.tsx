@@ -36,9 +36,39 @@ import {
   updateWhatsAppGroup,
   updateWhatsAppSettings,
   type WhatsAppDelivery,
+  type WhatsAppQueueCounts,
 } from '../api/whatsapp-api';
 
 const { Title, Text } = Typography;
+
+function queueCount(value: number | undefined) {
+  return Number.isFinite(value) ? Number(value) : 0;
+}
+
+function formatQueueState(counts: WhatsAppQueueCounts | null | undefined) {
+  if (!counts) return 'Нет данных по этой очереди.';
+
+  const waiting = queueCount(counts.waiting);
+  const active = queueCount(counts.active);
+  const delayed = queueCount(counts.delayed);
+  const failed = queueCount(counts.failed);
+  const completed = queueCount(counts.completed);
+
+  if (waiting + active + delayed + failed === 0) {
+    return completed > 0
+      ? `Сейчас задач нет. Уже обработано: ${completed}.`
+      : 'Очередь пуста: задач в ожидании, в работе и с ошибками нет.';
+  }
+
+  const parts = [
+    `ожидают ${waiting}`,
+    `в работе ${active}`,
+    `отложены ${delayed}`,
+    `ошибки ${failed}`,
+    `завершены ${completed}`,
+  ];
+  return parts.join(', ') + '.';
+}
 
 const STATUS_COLORS: Record<string, string> = {
   not_configured: 'default',
@@ -382,10 +412,10 @@ export function WhatsAppIntegrationPage() {
 
       <Card title="Состояние очереди">
         {queue?.available ? (
-          <Descriptions column={isMobile ? 1 : 3} size="small">
-            <Descriptions.Item label="Outbox">{JSON.stringify(queue.outbox)}</Descriptions.Item>
-            <Descriptions.Item label="Delivery">{JSON.stringify(queue.delivery)}</Descriptions.Item>
-            <Descriptions.Item label="DLQ">{JSON.stringify(queue.dlq)}</Descriptions.Item>
+          <Descriptions column={1} size="small">
+            <Descriptions.Item label="Исходящие (outbox)">{formatQueueState(queue.outbox)}</Descriptions.Item>
+            <Descriptions.Item label="Доставка">{formatQueueState(queue.delivery)}</Descriptions.Item>
+            <Descriptions.Item label="Ошибки без повтора (DLQ)">{formatQueueState(queue.dlq)}</Descriptions.Item>
           </Descriptions>
         ) : (
           <Alert type="info" message="Очередь Redis сейчас недоступна. События сохраняются в outbox и будут обработаны после восстановления." />
