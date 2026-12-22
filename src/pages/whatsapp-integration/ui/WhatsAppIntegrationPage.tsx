@@ -366,7 +366,7 @@ export function WhatsAppIntegrationPage() {
               onChange={(sourceRoomIds) => settingsMutation.mutate({ sourceRoomIds })}
             />
             <Text type="secondary">
-              Можно выбрать несколько каналов. В WhatsApp уходят только текст, фото и голосовые.
+              Можно выбрать несколько каналов. В WhatsApp уходят текст, фото, голосовые и остановки.
             </Text>
           </div>
           <Space>
