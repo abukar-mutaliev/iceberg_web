@@ -29,6 +29,8 @@ export interface WhatsAppSourceRoom {
 
 export interface WhatsAppSettings {
   enabled: boolean;
+  sourceRoomIds: number[];
+  sourceRooms: WhatsAppSourceRoom[];
   sourceRoomId: number | null;
   sourceRoom: WhatsAppSourceRoom | null;
   updatedAt: string;
@@ -136,7 +138,11 @@ export function getWhatsAppSourceRooms() {
   );
 }
 
-export function updateWhatsAppSettings(payload: { enabled?: boolean; sourceRoomId?: number | null }) {
+export function updateWhatsAppSettings(payload: {
+  enabled?: boolean;
+  sourceRoomIds?: number[];
+  sourceRoomId?: number | null;
+}) {
   return unwrap<WhatsAppSettings>(
     apiClient.patch('/api/admin/integrations/whatsapp/settings', payload),
     'Не удалось сохранить настройки WhatsApp',

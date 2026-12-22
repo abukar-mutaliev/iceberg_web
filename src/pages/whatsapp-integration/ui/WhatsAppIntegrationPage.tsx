@@ -179,7 +179,10 @@ export function WhatsAppIntegrationPage() {
   const rooms = roomsQuery.data ?? [];
   const deliveries = deliveriesQuery.data?.items ?? [];
 
-  const canEnable = Boolean(connection?.ready && settings?.sourceRoomId);
+  const selectedSourceRoomIds = settings?.sourceRoomIds?.length
+    ? settings.sourceRoomIds
+    : (settings?.sourceRoomId ? [settings.sourceRoomId] : []);
+  const canEnable = Boolean(connection?.ready && selectedSourceRoomIds.length > 0);
 
   const deliveryColumns: ColumnsType<WhatsAppDelivery> = useMemo(() => [
     { title: 'ID', dataIndex: 'id', width: 80 },
@@ -349,17 +352,22 @@ export function WhatsAppIntegrationPage() {
       <Card title="Автоматическая публикация" loading={statusQuery.isLoading}>
         <Space direction="vertical" size={12} style={{ width: '100%' }}>
           <div>
-            <Text>Источник: общий чат Iceberg</Text>
+            <Text>Каналы Iceberg</Text>
             <Select
+              mode="multiple"
+              allowClear
               style={{ width: '100%', marginTop: 8 }}
-              placeholder="Выберите канал BROADCAST"
-              value={settings?.sourceRoomId ?? undefined}
+              placeholder="Выберите каналы: ассортимент и маршруты"
+              value={selectedSourceRoomIds}
               options={rooms.map((room) => ({
                 value: room.id,
                 label: `${room.title || `Канал #${room.id}`}${room.purpose ? ` · ${room.purpose}` : ''}`,
               }))}
-              onChange={(sourceRoomId) => settingsMutation.mutate({ sourceRoomId })}
+              onChange={(sourceRoomIds) => settingsMutation.mutate({ sourceRoomIds })}
             />
+            <Text type="secondary">
+              Можно выбрать несколько каналов. В WhatsApp уходят только текст, фото и голосовые.
+            </Text>
           </div>
           <Space>
             <Switch
