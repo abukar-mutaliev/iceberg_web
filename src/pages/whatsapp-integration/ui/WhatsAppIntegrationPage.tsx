@@ -247,7 +247,7 @@ export function WhatsAppIntegrationPage() {
           showIcon
           style={{ marginBottom: 16 }}
           message="GREEN-API — неофициальный linked-device шлюз для уже существующих групп"
-          description="Cloud API не умеет писать в заранее созданные пользовательские группы. GREEN-API подключает отдельный номер как связанное устройство. WhatsApp может ограничить или заблокировать этот номер. Успешная отправка не имитируется: статус ready появляется только после реальной авторизации инстанса."
+          description=""
         />
         <Descriptions column={isMobile ? 1 : 2} size="small">
           <Descriptions.Item label="Статус">
