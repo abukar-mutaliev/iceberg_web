@@ -28,12 +28,6 @@ import logo from '@/assets/logo/logo.png';
 
 const { Header, Sider, Content } = Layout;
 
-const SIDEBAR_BG = '#d7eefb';
-const SIDEBAR_HOVER_BG = '#b9e0f5';
-const SIDEBAR_SELECTED_BG = '#9fd0ef';
-const SIDEBAR_TEXT = '#16324f';
-const SIDEBAR_SELECTED_TEXT = '#0b3d66';
-
 // Весовые ждут взвешивания (AWAITING_CONFIRMATION). Обычные после оплаты
 // почти сразу уходят в PICKING; PENDING остаётся, если автопостановка не сработала.
 const ORDER_BADGE_STATUSES = ['AWAITING_CONFIRMATION', 'PENDING', 'PICKING'] as const;
@@ -170,7 +164,6 @@ export function MainLayout() {
           bottom: 0,
           zIndex: 100,
           overflow: 'auto',
-          background: SIDEBAR_BG,
         }}
       >
         <div
@@ -203,24 +196,19 @@ export function MainLayout() {
                 itemMarginInline: isMobile ? 6 : 4,
                 itemMarginBlock: isMobile ? 6 : 4,
                 iconMarginInlineEnd: isMobile ? 0 : 10,
-                itemBg: SIDEBAR_BG,
-                itemColor: SIDEBAR_TEXT,
-                itemHoverColor: SIDEBAR_TEXT,
-                itemSelectedColor: SIDEBAR_SELECTED_TEXT,
-                itemSelectedBg: SIDEBAR_SELECTED_BG,
-                itemHoverBg: SIDEBAR_HOVER_BG,
+                itemSelectedBg: '#2b3f68',
+                itemHoverBg: '#1f2f4a',
               },
             },
           }}
         >
           <Menu
-            theme="light"
+            theme="dark"
             mode="inline"
             selectedKeys={[selectedKey]}
             items={menuItems}
             onClick={({ key }) => navigate(key)}
             style={{
-              background: SIDEBAR_BG,
               paddingRight: isMobile ? 0 : undefined,
               textAlign: isMobile ? 'center' : undefined,
             }}
